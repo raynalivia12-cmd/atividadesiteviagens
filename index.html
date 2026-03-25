@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>ExploreMundo</title>
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">📍 <span>Explore</span>Mundo</div>
+
+  <nav>
+    <a href="#">Início</a>
+    <a href="#">Destinos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+  <div class="menu-toggle">
+  <i class="fa-solid fa-bars"></i>
+</div>
+<button id="darkModeToggle">🌙</button>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Descubra Lugares Incríveis!</h1>
+    <p>Explore os melhores destinos ao redor do mundo.</p>
+    <button class="btn-primary">Saiba Mais</button>
+  </div>
+</section>
+
+<section class="destinos">
+  <h2>Destinos Populares</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+      <h3>Praias Paradisíacas</h3>
+      <p>Conheça as mais belas praias</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+      <h3>Montanhas</h3>
+      <p>Aventuras nas alturas</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b">
+      <h3>Cidades Históricas</h3>
+      <p>Explore a cultura e história</p>
+    </div>
+  </div>
+
+  <a href="destinos.html" class="btn-primary">Ver Mais Destinos</a>
+</section>
+
+<section class="sobre">
+  <h2>Sobre Nós</h2>
+  <p>Somos apaixonados por viagens e queremos ajudar você a explorar o mundo!</p>
+  <button class="btn-primary">Leia Mais</button>
+</section>
+
+<section class="contato">
+
+  <div class="form-box">
+    <h3>Fale Conosco</h3>
+    <input type="text" placeholder="Nome">
+    <input type="email" placeholder="E-mail">
+    <textarea placeholder="Mensagem"></textarea>
+    <button class="btn-secondary">Enviar</button>
+  </div>
+
+  <div class="map-box">
+    <h3>Onde Estamos</h3>
+<img src="mapa.png">
+    <p><i class="fa-solid fa-envelope"></i> contato@exploremundo.com</p>
+<p><i class="fa-solid fa-phone"></i> (11) 1234-5678</p>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2024 ExploreMundo - Todos os direitos reservados</p>
+</footer>
+<script>
+const elements = document.querySelectorAll('.card, .sobre, .contato');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+});
+
+elements.forEach(el => {
+  el.classList.add('fade-in');
+  observer.observe(el);
+});
+</script>
+<script>
+window.addEventListener("load", () => {
+  document.getElementById("loader").style.display = "none";
+});
+</script>
+<script>
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector("nav");
+
+toggle.addEventListener("click", () => {
+  nav.classList.toggle("active");
+});
+</script>
+<script>
+const btn = document.getElementById("darkModeToggle");
+
+btn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+});
+</script>
+<script>
+const topBtn = document.getElementById("topBtn");
+
+window.onscroll = () => {
+  if (window.scrollY > 200) {
+    topBtn.style.display = "block";
+  } else {
+    topBtn.style.display = "none";
+  }
+};
+
+topBtn.onclick = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+</script>
+</body>
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+</html>
